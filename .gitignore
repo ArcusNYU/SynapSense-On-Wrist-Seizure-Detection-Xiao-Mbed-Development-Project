@@ -6,3 +6,8 @@
 .venv
 compile_commands.json
 .DS_Store
+instructions.png
+about/
+description.tex
+description.pdf
+ble.png

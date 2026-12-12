@@ -139,7 +139,7 @@ You need the watch and a phone with **LightBlue** [22] (free, iOS and Android). 
 4. Change the display format from **Hex** to **UTF-8 String**. This is needed only once; LightBlue remembers it.
 5. Tap **Subscribe** (called "Listen for notifications" in some versions).
 6. The blue LED stays on for a moment while the IMU starts, and the phone receives `[INIT] PASS` followed by `[BATTERY] xx%`. The **LED turns green**: the watch is monitoring.
-7. Strap the watch snugly on the wrist. The non-dominant wrist gives fewer false alarms from tasks such as tooth brushing. Keep LightBlue open on the characteristic page: it shows the messages but does not raise notification banners.
+7. Strap the watch snugly on the wrist. The non-dominant wrist gives fewer false alarms from tasks such as tooth brushing. Messages arrive whether LightBlue stays on the characteristic page or runs in the background; in the background they pop up as notifications, even on the lock screen.
 
 From then on a `[BATTERY]` message arrives every 30 seconds.
 
@@ -615,7 +615,7 @@ All tests used healthy team members and simulated motion. They show that the fir
 - **A pre-alert becomes an alarm even if the motion stops** during the 5 s; the design prefers an extra alarm to a missed one.
 - **An alarm that was not cancelled is learned as a positive template,** even if it was a false alarm (for example, the watch shaken in a bag). The S_POS limits and the minimum of 6 hits bound the effect. Because learning is kept in Flash, such a template also stays after a restart until it is replaced.
 - **The alarm snapshot is kept in RAM only:** it is lost at restart and is not exported.
-- **Bluetooth:** no pairing or encryption; messages sent while disconnected are lost; the phone must reconnect and subscribe after every restart; LightBlue shows messages only inside the app, without banners or sound; the range is limited.
+- **Bluetooth:** no pairing or encryption; messages sent while disconnected are lost; the phone must reconnect and subscribe after every restart; the range is limited.
 - **No off-wrist detection,** so a watch lying on a table looks like a calm wearer.
 - **The battery percentage is a linear approximation;** battery life has not been measured.
 
